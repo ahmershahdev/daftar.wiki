@@ -7,6 +7,7 @@ git clone https://github.com/ahmershahdev/daftar.git && cd daftar
 docker compose up -d db redis
 uv sync
 uv run python manage.py migrate
+uv run python manage.py seed_issuers
 uv run python manage.py createsuperuser
 uv run python manage.py runserver
 ```

@@ -24,6 +24,19 @@ static/            one stylesheet, one ES module, self-hosted fonts
   responses would reuse them. Only the sitemap is cached whole.
 - **Settings fail loudly.** A missing secret raises `ImproperlyConfigured` at start-up instead of falling back.
 
+## Ingest pipeline
+
+1. A reviewer submits a link or a file on `/desk/new/`.
+2. Links are fetched by `safe_http.fetch` (SSRF-safe). Files and fetched links both pass `SafeUploadValidator`.
+3. `services.ingest` hashes the file and stores it once; a duplicate returns the existing record.
+4. After the transaction commits, two tasks are queued:
+   - `archive_notice`: Save Page Now with keys, otherwise the newest existing capture (availability API, then CDX).
+   - `extract_text`: embedded PDF text with pdfium; pages with little text go to Tesseract OCR (`eng+urd+ara`).
+5. The notice page polls its status with HTMX every 2 seconds until both jobs finish.
+
+Tasks use Django's tasks framework. Development runs them inline; production uses `django-tasks-db` and the
+`worker` service (`manage.py db_worker`).
+
 ## Request path
 
 `SecurityMiddleware → SecurityHeaders → CSP → WhiteNoise → Session → Locale → Common → CSRF → Auth → Messages →

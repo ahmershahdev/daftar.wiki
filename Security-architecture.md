@@ -13,6 +13,9 @@
 | Race conditions | Unique constraint and `IntegrityError` recovery make ingest idempotent; edits use a compare-and-swap on `version`; rate counters use atomic `add`/`incr` | `notices/services.py`, `security/ratelimit.py` |
 | Data at rest | `EncryptedTextField` (Fernet: AES-128-CBC + HMAC-SHA256) with `MultiFernet` key rotation | `security/fields.py`, `security/crypto.py` |
 | Transport | HTTPS redirect, HSTS one year with preload, secure cookies | `config/settings/prod.py` |
+| SSRF (server-side request forgery) | Link fetching accepts only http(s) without credentials; `PinnedBackend` resolves DNS itself, rejects any private, loopback, link-local or reserved address (IPv4-mapped IPv6 included) and connects to the checked IP so DNS rebinding cannot redirect it; redirects are followed by hand and every hop is re-checked; size and content type are capped | `security/safe_http.py` |
+| Unsafe downloads | Originals are served as attachments with `Content-Security-Policy: sandbox` | `notices/views.py` |
+| Duplicate background work | Tasks claim a job with a conditional UPDATE, so two workers cannot process the same notice at once | `notices/tasks.py` |
 | Spoofed client IPs | `X-Forwarded-For` trusted only for `TRUSTED_PROXY_COUNT` hops | `security/net.py` |
 | Browser features | Permissions-Policy denies camera, microphone, geolocation, payment, USB and topics | `security/headers.py` |
 | Container | Non-root user, read-only filesystem, all capabilities dropped, `no-new-privileges` | `Dockerfile`, `compose.yaml` |
