@@ -4,9 +4,9 @@ You need Python 3.14, [uv](https://docs.astral.sh/uv/) and Docker.
 
 ```sh
 git clone https://github.com/ahmershahdev/daftar.git && cd daftar
-docker compose up -d db redis
 uv sync
-uv run python scripts/make_env.py   # creates .env with fresh secrets
+uv run python scripts/make_env.py   # creates .env with fresh secrets, including the database password
+docker compose up -d db redis
 uv run python manage.py migrate
 uv run python manage.py seed_issuers
 uv run python manage.py createsuperuser
