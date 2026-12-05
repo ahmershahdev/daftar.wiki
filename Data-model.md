@@ -25,3 +25,16 @@ Country (ISO alpha-2) ─┬─< Issuer (kind, slug unique per country)
 ## Holiday
 
 A named date range decided by a notice. The database rejects ranges that end before they start.
+
+## Accounts
+
+| Model | Holds |
+| --- | --- |
+| `UserSession` | One row per signed-in browser: session id, device, IP, method, last activity. Deleting it signs that browser out. |
+| `TOTPDevice` | The user's authenticator secret (encrypted) and the last accepted time step, to block replays. |
+| `RecoveryCode` | Hashed single-use two-factor recovery codes. |
+| `EmailCode` | Hashed password-reset codes with expiry, use time and attempt count. |
+| `AuditEvent` | Append-only security log. Each row stores the hash of the previous one, so removing or editing a row breaks the chain. |
+
+The README has an entity-relationship diagram of every model.
+

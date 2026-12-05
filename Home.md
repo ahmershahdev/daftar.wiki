@@ -8,6 +8,8 @@ Wayback snapshot, a SHA-256 fingerprint and searchable text.
 - [[Getting started]]: run Daftar locally in five minutes
 - [[Architecture]]: how the code is organised and why
 - [[Security architecture]]: every protection, where it lives and how to test it
+- [[Accounts and sign-in]]: passwords, two-factor, sessions and the audit log
+- [[Verifying a notice]]: check a file against the archive without uploading it
 - [[Design system]]: colours, type, motion and components
 - [[SEO]]: metadata rules, structured data, sitemap and robots
 - [[Data model]]: countries, issuers, notices and holidays
