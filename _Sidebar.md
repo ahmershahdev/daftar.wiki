@@ -8,5 +8,6 @@
 - [[Verifying a notice]]
 - [[Design system]]
 - [[SEO]]
+- [[Testing]]
 - [[Deployment]]
 - [[Roadmap]]

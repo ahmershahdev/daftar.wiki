@@ -13,6 +13,7 @@ Wayback snapshot, a SHA-256 fingerprint and searchable text.
 - [[Design system]]: colours, type, motion and components
 - [[SEO]]: metadata rules, structured data, sitemap and robots
 - [[Data model]]: countries, issuers, notices and holidays
+- [[Testing]]: unit, browser, smoke, load and stress tests, with the latest results
 - [[Deployment]]: running Daftar in production
 - [[Roadmap]]
 
