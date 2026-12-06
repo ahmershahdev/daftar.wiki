@@ -88,4 +88,24 @@ These numbers come from a Windows laptop (4 CPUs) running Docker Desktop. They s
 - **Load balancing.** A second container did not help at this load. Each container warms its own caches, so variant b served more cold requests. Daftar stays on one web container. Add a second only when CPU, not caching, becomes the limit; re-run variants `b` and `c` to check.
 - **Bug found.** Uploads in the production image failed until the media volume was owned by the app user. This is fixed in the Dockerfile.
 
-The full 20-person run and the stress ramp need about 6 GB free for Docker. They were not run on this machine; run them before a launch.
+**Full load test.** Variant a, 20 people for 3 minutes:
+
+| Requests | Errors | Requests per second | Median | 95th percentile | 99th percentile |
+| --- | --- | --- | --- | --- | --- |
+| 1643 | 0 | 9.2 | 69 ms | 660 ms | 1200 ms |
+
+The slowest requests were sign-in (about 1.9 s, from the deliberately slow password hashing), the JSON export (median 410 ms) and publishing a notice (median 200 ms). The web container was idle again a moment after the run, at 286 MB of memory.
+
+**Stress ramp.** Variant a, 20 to 300 people, one step a minute:
+
+| People | Median | 95th percentile |
+| --- | --- | --- |
+| 20 to 40 | 370 to 390 ms | 3.3 s |
+| 50 to 90 | 1.9 to 2.1 s | 5.6 to 5.9 s |
+| 100 to 190 | 3.0 to 5.3 s | 13 s |
+| 200 to 300 | 6.1 to 7.5 s | 22 to 25 s |
+
+- **No request failed**, even at 300 people: 3410 requests, 0 errors. Requests queued instead of failing.
+- **The limit is CPU.** Throughput levelled off at about 9 to 15 requests per second while the web container used all its CPU (limited to 1.5 CPUs) and the worker used another full CPU. Locust ran on the same laptop and competed for CPU too.
+- **Comfortable load** for one container with 3 workers is about 40 people active at once. Beyond that, pages slow down but still load. Each simulated person is far busier than a real visitor, so real traffic can be several times higher.
+- **To scale**, give the web container more CPU first, then re-run variants `b` and `c` to see whether a second container helps.
